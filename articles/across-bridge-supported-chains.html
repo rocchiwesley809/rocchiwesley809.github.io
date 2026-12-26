@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Across Bridge Supported Chains in 2026 — CryptoRoute</title>
+<meta name="description" content="One of the first questions about any bridge is &quot;which chains does it support?&quot;. The answer changes over time, and the live list in the app always wins over a blog post…">
+<link rel="canonical" href="https://rocchiwesley809.github.io/articles/across-bridge-supported-chains.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CryptoRoute">
+<meta property="og:title" content="Across Bridge Supported Chains in 2026 — CryptoRoute">
+<meta property="og:description" content="One of the first questions about any bridge is &quot;which chains does it support?&quot;. The answer changes over time, and the live list in the app always wins over a blog post…">
+<meta property="og:url" content="https://rocchiwesley809.github.io/articles/across-bridge-supported-chains.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23a78bfa'/%3E%3Ctext%20x='16'%20y='21'%20font-size='13'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23061018'%3ECR%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="CryptoRoute" href="../feed.xml">
+<style>:root{--accent:#a78bfa;--accent2:#8b5cf6}</style>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="ticker"><div class="wrap">
+<span class="ticker-label">Bridge desk</span>
+<span>Across Bridge</span><span class="ticker-sep">·</span><span>Stargate</span><span class="ticker-sep">·</span><span>Relay</span><span class="ticker-sep">·</span><span>Arbitrum</span><span class="ticker-sep">·</span><span>Base</span><span class="ticker-sep">·</span><span>USDC</span>
+<span class="ticker-right">Routes &amp; Chains</span>
+</div></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="../index.html"><span class="logo">CR</span><span class="brand-text"><strong>CryptoRoute</strong><small>Routes, chains and how to reach them</small></span></a>
+<nav class="nav"><a href="../index.html">Home</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a class="nav-cta" href="#network">Network</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> / <a href="../archive.html">Archive</a> / <span>Across Bridge Supported Chains in 2026</span></nav>
+<article class="post">
+<header class="post-head"><span class="chip">Chains</span><h1>Across Bridge Supported Chains in 2026</h1>
+<div class="meta">By CryptoRoute Desk <span class="dot">·</span> Jan 12, 2027 <span class="dot">·</span> 3 min read</div></header>
+<div class="post-body"><h1>Across Bridge Supported Chains in 2026</h1>
+<p>One of the first questions about any bridge is "which chains does it support?". The answer changes over time, and the live list in the app always wins over a blog post. Still, a current overview helps you plan. Here is the state of <a href="https://acrossbridge.io/?utm_source=github_pages&amp;utm_medium=article">Across Bridge supported chains</a> in 2026.</p>
+<h2>Where the list comes from</h2>
+<p>Across is a protocol: its contracts and relayer network define which chains can be used. An interface such as <a href="https://acrossbridge.io/?utm_source=github_pages&amp;utm_medium=article">Across Bridge</a> exposes the protocol's routes. The interface may show fewer chains than the protocol supports, so if a chain is missing in one interface, it is worth checking another.</p>
+<p>The authoritative list is in the Across documentation (chains and contracts) and in the quote API.</p>
+<h2>Supported chains (overview)</h2>
+<p>At the time of writing, the major supported networks include:</p>
+<p><strong>Ethereum ecosystem</strong></p>
+<ul>
+<li>Ethereum mainnet</li>
+<li>Arbitrum One</li>
+<li>Base</li>
+<li>Optimism</li>
+<li>zkSync</li>
+<li>Linea</li>
+<li>Unichain</li>
+<li>Scroll</li>
+<li>Blast</li>
+</ul>
+<p><strong>Other EVM and non-EVM chains</strong></p>
+<ul>
+<li>Polygon</li>
+<li>BNB Smart Chain</li>
+<li>Avalanche</li>
+<li>Tron</li>
+<li>HyperEVM</li>
+<li>World Chain and other newer EVM networks as they are added</li>
+</ul>
+<p>That is 20+ chains in total. The set is not static: chains are added as liquidity and relayers appear.</p>
+<h2>Solana: via CCTP</h2>
+<p>Solana is reachable on eligible routes through Circle's CCTP, using native USDC. This is not a full EVM-style bridge to every Solana token: the route must exist for the pair, and the recipient must be a Solana address in base58 format.</p>
+<p>If you need to move USDC from Ethereum or an L2 to Solana, check whether the route is available in the interface. Timing is usually minutes rather than seconds because of the CCTP attestation.</p>
+<h2>Which chains are NOT supported</h2>
+<ul>
+<li>Chains without Across SpokePool deployments.</li>
+<li>Chains where the destination liquidity is insufficient for your amount (the route may appear but the quote fails).</li>
+<li>Arbitrary non-EVM chains outside the CCTP routes.</li>
+</ul>
+<h2>Tokens on each chain</h2>
+<p>The chain list is only half the story. For every chain, the token set matters:</p>
+<ul>
+<li>native ETH (or the chain's gas token) on most EVM chains;</li>
+<li>native USDC on major chains;</li>
+<li>USDT, DAI, WBTC where liquidity exists;</li>
+<li>wrapped or bridged versions (USDC.e, WETH) on some destinations.</li>
+</ul>
+<p>Before bridging, confirm the destination token contract. Do not assume that "USDC" on the destination is the version your app needs.</p>
+<h2>How to check a specific route</h2>
+<ol>
+<li>Open the interface and select the source chain.</li>
+<li>Select the destination chain. If it is not listed, the route is not supported by that interface.</li>
+<li>Enter the token and amount. If the quote returns an output, the route exists for that amount right now.</li>
+<li>If the quote says amount too low or no route, try a different token version or another chain.</li>
+</ol>
+<h2>Chain IDs for developers</h2>
+<p>When calling the Across API or contracts directly, you will need chain IDs. Common ones:</p>
+<table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Chain ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ethereum</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Arbitrum One</td>
+<td>42161</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>8453</td>
+</tr>
+<tr>
+<td>Optimism</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Polygon PoS</td>
+<td>137</td>
+</tr>
+<tr>
+<td>BNB Smart Chain</td>
+<td>56</td>
+</tr>
+<tr>
+<td>Avalanche C-Chain</td>
+<td>43114</td>
+</tr>
+</tbody>
+</table>
+<p>The full list, including newly added chains, is in the routes endpoint of the API.</p>
+<h2>Bottom line</h2>
+<p>Across supports 20+ chains, with the deepest liquidity on Ethereum, Arbitrum, Base and Optimism, and Solana reachable via CCTP USDC. The exact Across Bridge supported chains list should always be checked live in the app before a transfer — the overview above is a map, not the territory.</p></div>
+<div class="author-box"><strong>CryptoRoute Desk</strong>CryptoRoute maps the routes: which chains a bridge supports, how to move funds between specific L2s and what to check on the destination side.</div>
+<section class="related"><h2>Related reading</h2><div class="cards">
+<article class="card"><span class="src">CryptoRoute</span><span class="chip">Routes</span><h3><a href="https://rocchiwesley809.github.io/articles/bridge-arbitrum-to-base-with-across-bridge.html">How Do You Bridge Arbitrum to Base with Across Bridge</a></h3><p>Arbitrum and Base are two of the busiest L2s, and moving funds between them is a common task: chasing a yield opportunity, paying for gas on a new app, or rebalancing a…</p><div class="meta">Dec 27, 2026 <span class="dot">·</span> 3 min read</div></article>
+<article class="card"><span class="src">TokenRoute</span><span class="chip">Developers</span><h3><a href="https://tokenroute.pages.dev/articles/across-bridge-api-vs-sdk-vs-widget.html">Across Bridge API vs SDK vs Widget: Which Integration Fits</a></h3><p>If you are adding cross-chain bridging to an app, there are three levels you can integrate at: the API, the SDK, or a widget. They differ in how much control and engineering…</p><div class="meta">Jan 12, 2027 <span class="dot">·</span> 3 min read</div></article>
+<article class="card"><span class="src">Bridge Briefing</span><span class="chip">Analysis</span><h3><a href="https://mackesygenna830.github.io/articles/across-bridge-vs-relay.html">Across Bridge vs Relay: Which Is Faster?</a></h3><p>Relay and Across are both intent-style bridges: you sign a deposit on the source chain and get funds on the destination chain quickly, without waiting for a canonical rollup…</p><div class="meta">Jan 3, 2027 <span class="dot">·</span> 3 min read</div></article>
+</div></section>
+<p class="network-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand"><span class="logo">CR</span><strong>CryptoRoute</strong></div>
+<p style="margin:0;max-width:38ch">CryptoRoute maps the routes: which chains a bridge supports, how to move funds between specific L2s and what to check on the destination side.</p></div>
+<div><h4>The Crypto Bridge Desk network</h4><ul><li><a href="https://mackesygenna830.github.io/index.html">Bridge Briefing</a> <span style="opacity:.55">— Security &amp; Comparisons</span></li>
+<li><a href="https://steffaniearanjoodu58.github.io/index.html">Web3 Chain News</a> <span style="opacity:.55">— Guides &amp; News</span></li>
+<li><a href="https://ailasukup997.github.io/index.html">Onchain Wire</a> <span style="opacity:.55">— Troubleshooting</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a> <span style="opacity:.55">— Basics</span></li>
+<li><a href="https://ledgerlane.pages.dev/index.html">Ledger Lane</a> <span style="opacity:.55">— Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a> <span style="opacity:.55">— Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a> <span style="opacity:.55">— Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>From sister desks</h4><ul><li><a href="https://tokenroute.pages.dev/articles/across-bridge-api-vs-sdk-vs-widget.html">Across Bridge API vs SDK vs Widget: Which Integration Fits</a></li>
+<li><a href="https://ailasukup997.github.io/articles/across-bridge-stuck-transaction.html">Across Bridge Stuck Transaction: What to Check</a></li>
+<li><a href="https://blockbriefing.pages.dev/articles/how-long-does-across-bridge-take.html">How Long Does an Across Bridge Transfer Take?</a></li>
+<li><a href="https://ledgerlane.pages.dev/articles/across-bridge-fees-explained.html">Across Bridge Fees Explained: What You Actually Pay</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© 2026 CryptoRoute · Independent crypto news &amp; guides · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
