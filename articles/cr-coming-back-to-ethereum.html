@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coming Back to Ethereum: Withdrawal vs the Fast Path — CryptoRoute</title>
 <meta name="description" content="Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CryptoRoute">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Coming Back to Ethereum: Withdrawal vs the Fast Path — CryptoRoute">
 <meta property="og:description" content="Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…">
 <meta property="og:url" content="https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Coming Back to Ethereum: Withdrawal vs the Fast Path — CryptoRoute">
+<meta name="twitter:description" content="Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='16'%20fill='%235b21b6'/%3E%3Ctext%20x='16'%20y='21'%20font-size='12'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23fff'%3ECR%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="CryptoRoute" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-24T16:40:00+00:00">
+<meta property="article:section" content="Routes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html#article", "headline": "Coming Back to Ethereum: Withdrawal vs the Fast Path", "description": "Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…", "datePublished": "2026-11-24T16:40:00+00:00", "dateModified": "2026-11-24T16:40:00+00:00", "inLanguage": "en", "articleSection": "Routes", "url": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html"}, "author": {"@type": "Organization", "name": "CryptoRoute Research"}, "publisher": {"@type": "Organization", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}, "isPartOf": {"@type": "Blog", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rocchiwesley809.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://rocchiwesley809.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Coming Back to Ethereum: Withdrawal vs the Fast Path", "item": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html"}]}]}</script>
 </head>
 <body class="t-atlas">
 <header class="atlas-head"><div class="wrap atlas-in">
@@ -29,7 +36,7 @@
 <div class="post-body"><h1>Coming Back to Ethereum: Withdrawal vs the Fast Path</h1>
 <p>Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to Ethereum can take days, while a third-party bridge can often deliver in minutes. The two options solve different problems.</p>
 <p>This comparison covers the return leg: what each route asks, where the cost sits, and when the slower path is worth it.</p>
-<p>A rollup periodically settles its state to Ethereum. A canonical withdrawal waits for that settlement and its challenge window to pass before funds are released on L1. The delay is part of the rollup's security design. A fast bridge does not wait: it pays you from liquidity on Ethereum and settles the slow leg later from its own funds. That swap of waiting time for someone else's capital is the core trade on the return route.</p>
+<p>A rollup periodically settles its state to Ethereum. A canonical withdrawal waits for that settlement and its challenge window to pass before funds are released on L1. The delay is part of the rollup's security design. Rollups also vary in maturity, and the <a href="https://l2beat.com/scaling/summary">L2BEAT scaling summary</a> compares their stages and total value secured. A fast bridge does not wait: it pays you from liquidity on Ethereum and settles the slow leg later from its own funds. That swap of waiting time for someone else's capital is the core trade on the return route.</p>
 <h2>Route 1 — Canonical withdrawal</h2>
 <ol>
 <li>Open the canonical bridge for the rollup you are leaving.</li>
@@ -39,7 +46,7 @@
 <li>Wait for the rollup's challenge window to pass.</li>
 <li>Claim the funds on Ethereum, or let the bridge do it automatically where supported, paying L1 gas.</li>
 </ol>
-<p>The cost shape is L2 gas at initiation and L1 gas at claim, with no bridge fee or liquidity spread. Waiting time is days for a standard withdrawal, with the exact delay set by the rollup's mechanism. Some bridges offer automatic claims or faster flows, so check the specific bridge's notes.</p>
+<p>The cost shape is L2 gas at initiation and L1 gas at claim, with no bridge fee or liquidity spread. Waiting time is days for a standard withdrawal, with the exact delay set by the rollup's mechanism. Some bridges offer automatic claims or faster flows, so check the specific bridge's notes. The broader shifts in rollup design are reviewed in <a href="https://steffaniearanjoodu58.github.io/articles/wn-rollups-this-year.html">Rollups in Plain Terms — What Changed on L2s This Year</a>.</p>
 <p>Use it for large transfers, thin fast-bridge liquidity, or when you value the rollup's own exit route over speed.</p>
 <h2>Route 2 — The fast path</h2>
 <p>A third-party liquidity bridge such as Stargate or Hop compresses the trip when it supports the pair and your asset.</p>
