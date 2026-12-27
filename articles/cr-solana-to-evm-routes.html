@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solana to EVM: What Is Different About Non-EVM Routes — CryptoRoute</title>
 <meta name="description" content="On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CryptoRoute">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Solana to EVM: What Is Different About Non-EVM Routes — CryptoRoute">
 <meta property="og:description" content="On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…">
 <meta property="og:url" content="https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solana to EVM: What Is Different About Non-EVM Routes — CryptoRoute">
+<meta name="twitter:description" content="On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='16'%20fill='%235b21b6'/%3E%3Ctext%20x='16'%20y='21'%20font-size='12'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23fff'%3ECR%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="CryptoRoute" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-12-12T13:20:00+00:00">
+<meta property="article:section" content="Chains">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html#article", "headline": "Solana to EVM: What Is Different About Non-EVM Routes", "description": "On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…", "datePublished": "2026-12-12T13:20:00+00:00", "dateModified": "2026-12-12T13:20:00+00:00", "inLanguage": "en", "articleSection": "Chains", "url": "https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html"}, "author": {"@type": "Organization", "name": "CryptoRoute Research"}, "publisher": {"@type": "Organization", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}, "isPartOf": {"@type": "Blog", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rocchiwesley809.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://rocchiwesley809.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Solana to EVM: What Is Different About Non-EVM Routes", "item": "https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html"}]}]}</script>
 </head>
 <body class="t-atlas">
 <header class="atlas-head"><div class="wrap atlas-in">
@@ -30,7 +37,7 @@
 <p>On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks that pattern. The moment a route starts on Solana and ends on an EVM chain, four things change at once: address format, token standard, fee asset, and what the receiving wallet must hold.</p>
 <h2>1. Two address systems</h2>
 <p>Solana addresses are base58 strings derived from ed25519 keys; EVM addresses are hexadecimal strings beginning with 0x. They are not interchangeable. A route needs a Solana wallet on one side and an EVM wallet on the other, with each receiving address valid on its own network. Reusing one address is not an option.</p>
-<p>Sending an SPL token to a 0x address, or ETH to a base58 address, is a detour at best. Bridge interfaces handle the pairing, but cannot stop you pasting the wrong side's address.</p>
+<p>Sending an SPL token to a 0x address, or ETH to a base58 address, is a detour at best. Bridge interfaces handle the pairing, but cannot stop you pasting the wrong side's address, and <a href="https://ailasukup997.github.io/articles/ow-wrong-network-errors.html">What Wrong Network Errors Really Mean</a> covers the wallet prompts that appear when a chain does not match.</p>
 <h2>2. The asset is an SPL token, not an ERC-20</h2>
 <p>On Solana, USDC and other stablecoins exist as SPL tokens. ERC-20 contract addresses mean nothing there, so the route must translate the asset as well as the message. Two shapes dominate:</p>
 <ul>
@@ -58,7 +65,7 @@
 <li>Review the quote, including whether the delivered token is native or wrapped.</li>
 <li>Confirm on Solana and wait for validators or a relayer to deliver on the EVM side.</li>
 </ol>
-<p>Wormhole is one example of a message bridge; others use liquidity pools. Cost shape: bridge fee plus gas on both chains. Waiting time is usually minutes, though it varies with the bridge and destination. The list is shorter than CCTP's only because the bridge hides the attestation inside one interface.</p>
+<p>Wormhole is one example of a message bridge, and <a href="https://wormhole.com/docs/">Wormhole's developer documentation</a> covers its messaging and token-transfer products; others use liquidity pools. Cost shape: bridge fee plus gas on both chains. Waiting time is usually minutes, though it varies with the bridge and destination. The list is shorter than CCTP's only because the bridge hides the attestation inside one interface.</p>
 <h3>An exchange withdrawal</h3>
 <ol>
 <li>Deposit the SPL token to an exchange on the Solana network.</li>
