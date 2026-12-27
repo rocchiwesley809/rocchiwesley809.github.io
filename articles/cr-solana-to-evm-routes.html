@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana to EVM: What Is Different About Non-EVM Routes — CryptoRoute</title>
+<meta name="description" content="On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…">
+<link rel="canonical" href="https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CryptoRoute">
+<meta property="og:title" content="Solana to EVM: What Is Different About Non-EVM Routes — CryptoRoute">
+<meta property="og:description" content="On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…">
+<meta property="og:url" content="https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='16'%20fill='%235b21b6'/%3E%3Ctext%20x='16'%20y='21'%20font-size='12'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23fff'%3ECR%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="CryptoRoute" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="t-atlas">
+<header class="atlas-head"><div class="wrap atlas-in">
+<div class="atlas-left"><a class="atlas-brand" href="../index.html"><span class="atlas-mark" aria-hidden="true"></span>CryptoRoute</a><span class="atlas-tag">Routes · Chains · How to reach them</span></div>
+<nav class="atlas-nav"><a href="../index.html">Index</a><a href="../archive.html">Archive</a><a href="../about.html">About</a></nav></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">Solana to EVM: What Is Different About Non-EVM Routes</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Chains</span>
+<h1>Solana to EVM: What Is Different About Non-EVM Routes</h1>
+<p class="dek">On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks…</p>
+<div class="meta"><span>By CryptoRoute Research</span><span class="dot">·</span><span>12 Dec 2026</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="post-body"><h1>Solana to EVM: What Is Different About Non-EVM Routes</h1>
+<p>On an EVM-to-EVM map, both ends usually share an address shape, a wallet model, and a fee token. A bridge is mostly a question of which chain and which fee. Solana breaks that pattern. The moment a route starts on Solana and ends on an EVM chain, four things change at once: address format, token standard, fee asset, and what the receiving wallet must hold.</p>
+<h2>1. Two address systems</h2>
+<p>Solana addresses are base58 strings derived from ed25519 keys; EVM addresses are hexadecimal strings beginning with 0x. They are not interchangeable. A route needs a Solana wallet on one side and an EVM wallet on the other, with each receiving address valid on its own network. Reusing one address is not an option.</p>
+<p>Sending an SPL token to a 0x address, or ETH to a base58 address, is a detour at best. Bridge interfaces handle the pairing, but cannot stop you pasting the wrong side's address.</p>
+<h2>2. The asset is an SPL token, not an ERC-20</h2>
+<p>On Solana, USDC and other stablecoins exist as SPL tokens. ERC-20 contract addresses mean nothing there, so the route must translate the asset as well as the message. Two shapes dominate:</p>
+<ul>
+<li>Burn-and-mint. CCTP burns native USDC on Solana and mints native USDC on a supported EVM chain, where the destination and interface support it.</li>
+<li>Lock-and-mint or liquidity routes. A bridge takes the SPL token and releases or mints a representation on the EVM side, or pays from a pool of existing tokens.</li>
+</ul>
+<p>Ask not only whether your USDC arrived, but which USDC arrived. Native issuance and a bridge-wrapped version can look similar in a wallet yet trade in separate pools. Check what the destination app accepts before choosing.</p>
+<h2>3. Fees come in two currencies</h2>
+<p>Solana transaction fees are paid in SOL. On the EVM destination, gas is paid in that chain's native token, such as ETH on the major L2s. A cross-chain route therefore funds two fee systems.</p>
+<p>Some bridges deduct destination gas from the amount they deliver. Others leave you to fund it yourself. If you arrive with USDC on an EVM chain but no ETH for gas, you can hold the asset and still be unable to move it. Check whether the quote includes destination gas or whether a small balance must wait there.</p>
+<h2>4. Three ways to make the trip</h2>
+<h3>CCTP for USDC</h3>
+<ol>
+<li>Open an interface supporting CCTP from Solana to the target EVM chain.</li>
+<li>Connect both wallets.</li>
+<li>Enter the USDC amount and confirm the burn on Solana, paying the SOL fee.</li>
+<li>Wait for burn finality and Circle's attestation.</li>
+<li>Receive native USDC on the EVM chain, paying destination gas where required.</li>
+</ol>
+<p>The cost shape is the Solana transaction fee, any interface fee, and destination gas. Waiting time covers burn finality, attestation, and EVM confirmation. Scope is narrow: USDC only, and only on supported chains.</p>
+<h3>A message or liquidity bridge</h3>
+<ol>
+<li>Connect the Solana and EVM wallets.</li>
+<li>Choose the source token and EVM destination.</li>
+<li>Review the quote, including whether the delivered token is native or wrapped.</li>
+<li>Confirm on Solana and wait for validators or a relayer to deliver on the EVM side.</li>
+</ol>
+<p>Wormhole is one example of a message bridge; others use liquidity pools. Cost shape: bridge fee plus gas on both chains. Waiting time is usually minutes, though it varies with the bridge and destination. The list is shorter than CCTP's only because the bridge hides the attestation inside one interface.</p>
+<h3>An exchange withdrawal</h3>
+<ol>
+<li>Deposit the SPL token to an exchange on the Solana network.</li>
+<li>Convert it if the exchange does not support the same asset for EVM withdrawal.</li>
+<li>Withdraw on the destination EVM network and wait for processing.</li>
+</ol>
+<p>Cost shape: network fees, a withdrawal fee, and possibly a spread. Waiting time is exchange processing plus chain confirmation. The exchange performs the token translation for you, provided both networks and the asset are supported.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Asset scope</th>
+<th>Steps</th>
+<th>Cost shape</th>
+<th>Waiting time</th>
+<th>Main check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CCTP</td>
+<td>USDC</td>
+<td>5</td>
+<td>Solana fee, interface fee, destination gas</td>
+<td>Burn finality, attestation, EVM confirmation</td>
+<td>Target chain supports CCTP</td>
+</tr>
+<tr>
+<td>Message or liquidity bridge</td>
+<td>Supported SPL tokens</td>
+<td>4</td>
+<td>Bridge fee plus gas on both chains</td>
+<td>Minutes, varies by bridge</td>
+<td>Native or wrapped token on arrival</td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td>Listed assets</td>
+<td>3</td>
+<td>Network fees, withdrawal fee, possible spread</td>
+<td>Exchange processing plus confirmations</td>
+<td>Both networks supported</td>
+</tr>
+</tbody>
+</table>
+<h2>5. A planning checklist for the non-EVM leg</h2>
+<p>Work backward from the destination. Confirm which token version the receiving app accepts, then choose a route that delivers it. Verify both addresses and network names. Fund SOL on the source and the gas token on the destination unless the route covers it. Read minimums, fees, quote expiry, and the waiting estimate. If the route is new, send a small test first.</p>
+<p>None of this is unique to Solana, but it is easier to miss when the two ends do not share an address system. The chain change is only the first difference; the route is the whole set of translations. Plan the translations and the trip becomes ordinary. This is route planning, not financial advice.</p></div>
+<aside class="author-box"><strong>CryptoRoute Research</strong><span>CryptoRoute maps the routes: which chains a bridge supports, how to move funds between specific L2s and what to check on the destination side.</span></aside>
+<section class="related"><h2>Routes worth reading next</h2><div class="rel-grid"><a class="rel-card" href="https://rocchiwesley809.github.io/articles/cr-direct-aggregator-or-exchange.html"><span class="rel-src">CryptoRoute</span><strong>Direct, Aggregator or Exchange Withdrawal: Planning a Route</strong><span class="rel-meta">Routes · 21 Dec 2026</span></a>
+<a class="rel-card" href="https://rocchiwesley809.github.io/articles/cr-four-chains-stablecoin-routes.html"><span class="rel-src">CryptoRoute</span><strong>Four Chains That Cover Most Stablecoin Routes</strong><span class="rel-meta">Chains · 3 Dec 2026</span></a>
+<a class="rel-card" href="https://ailasukup997.github.io/articles/ow-wrong-network-errors.html"><span class="rel-src">Onchain Wire</span><strong>What Wrong Network Errors Really Mean</strong><span class="rel-meta">Explainer · 11 Dec 2026</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>CryptoRoute</strong><p>CryptoRoute maps the routes: which chains a bridge supports, how to move funds between specific L2s and what to check on the destination side.</p></div>
+<div><h4>Connected desks</h4><ul class="f-net"><li><a href="https://mackesygenna830.github.io/index.html">Bridge Briefing</a><span class="f-focus">Security &amp; Comparisons</span></li>
+<li><a href="https://steffaniearanjoodu58.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://ailasukup997.github.io/index.html">Onchain Wire</a><span class="f-focus">Troubleshooting</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 CryptoRoute · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
