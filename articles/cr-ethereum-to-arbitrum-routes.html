@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ethereum to Arbitrum: The Routes People Actually Use — CryptoRoute</title>
 <meta name="description" content="Ethereum to Arbitrum looks like a single hop on a map: one chain on the left, another on the right, an arrow between them. In practice the arrow splits into several paths…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CryptoRoute">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Ethereum to Arbitrum: The Routes People Actually Use — CryptoRoute">
 <meta property="og:description" content="Ethereum to Arbitrum looks like a single hop on a map: one chain on the left, another on the right, an arrow between them. In practice the arrow splits into several paths…">
 <meta property="og:url" content="https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ethereum to Arbitrum: The Routes People Actually Use — CryptoRoute">
+<meta name="twitter:description" content="Ethereum to Arbitrum looks like a single hop on a map: one chain on the left, another on the right, an arrow between them. In practice the arrow splits into several paths…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='16'%20fill='%235b21b6'/%3E%3Ctext%20x='16'%20y='21'%20font-size='12'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23fff'%3ECR%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="CryptoRoute" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-06T08:30:00+00:00">
+<meta property="article:section" content="Routes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html#article", "headline": "Ethereum to Arbitrum: The Routes People Actually Use", "description": "Ethereum to Arbitrum looks like a single hop on a map: one chain on the left, another on the right, an arrow between them. In practice the arrow splits into several paths…", "datePublished": "2026-11-06T08:30:00+00:00", "dateModified": "2026-11-06T08:30:00+00:00", "inLanguage": "en", "articleSection": "Routes", "url": "https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html"}, "author": {"@type": "Organization", "name": "CryptoRoute Research"}, "publisher": {"@type": "Organization", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}, "isPartOf": {"@type": "Blog", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rocchiwesley809.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://rocchiwesley809.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Ethereum to Arbitrum: The Routes People Actually Use", "item": "https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html"}]}]}</script>
 </head>
 <body class="t-atlas">
 <header class="atlas-head"><div class="wrap atlas-in">
@@ -25,7 +32,7 @@
 <header class="post-head"><span class="kicker">Routes</span>
 <h1>Ethereum to Arbitrum: The Routes People Actually Use</h1>
 <p class="dek">Ethereum to Arbitrum looks like a single hop on a map: one chain on the left, another on the right, an arrow between them. In practice the arrow splits into several paths…</p>
-<div class="meta"><span>By CryptoRoute Research</span><span class="dot">·</span><span>6 Nov 2026</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="meta"><span>By CryptoRoute Research</span><span class="dot">·</span><span>6 Nov 2026</span><span class="dot">·</span><span>5 min read</span></div></header>
 <div class="post-body"><h1>Ethereum to Arbitrum: The Routes People Actually Use</h1>
 <p>Ethereum to Arbitrum looks like a single hop on a map: one chain on the left, another on the right, an arrow between them. In practice the arrow splits into several paths. Which one fits depends on what you are carrying, how long you are willing to wait, and whether the cost lands in gas, a bridge fee, or a spread.</p>
 <p>Four options come up most often.</p>
@@ -33,7 +40,7 @@
 <p>Before choosing a route, locate the asset. Is it ETH or an ERC-20 token? Does the bridge accept that specific token on Ethereum and deliver it on Arbitrum One? Once it arrives, is there enough liquidity to use or swap it?</p>
 <p>A major stablecoin can travel by several paths. A long-tail token may have one supported route, or none until you add a stop. Route planning starts with the token contract and the destination wallet, not the bridge's name.</p>
 <h2>Route 1 — The canonical rollup bridge</h2>
-<p>Arbitrum's canonical bridge is the reference path between Ethereum and Arbitrum One.</p>
+<p>Arbitrum's canonical bridge is the reference path between Ethereum and Arbitrum One, and the <a href="https://docs.arbitrum.io/">Arbitrum developer documentation</a> includes a bridge quickstart for ETH and ERC-20 tokens.</p>
 <ol>
 <li>Connect a wallet holding the asset on Ethereum.</li>
 <li>Select Arbitrum One as the destination and choose the asset.</li>
@@ -53,7 +60,7 @@
 <li>Receive the asset on Arbitrum.</li>
 </ol>
 <p>The cost shape combines a bridge or protocol fee with gas on both chains. Waiting time is often seconds to a few minutes, depending on the relayer and available liquidity. The trade-off is an extra smart contract and a liquidity pool in the path. For a supported asset the route is short; for an unsupported asset it does not exist.</p>
-<p>A fast bridge lets you arrive before slower settlement finishes; you pay for liquidity standing by on Arbitrum.</p>
+<p>A fast bridge lets you arrive before slower settlement finishes; you pay for liquidity standing by on Arbitrum. That gap between arrival and finality is spelled out in <a href="https://blockbriefing.pages.dev/articles/bl-how-long-bridging-takes.html">How Long Does Bridging Really Take? Confirmation vs Finality</a>.</p>
 <h2>Route 3 — Exchange withdrawal</h2>
 <p>If the funds already sit on a centralized exchange that supports Arbitrum, the exchange can act as the bridge.</p>
 <ol>
