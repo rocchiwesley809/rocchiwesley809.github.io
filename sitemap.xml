@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rocchiwesley809.github.io/index.html</loc><lastmod>2027-01-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://rocchiwesley809.github.io/archive.html</loc><lastmod>2027-01-12</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://rocchiwesley809.github.io/about.html</loc><lastmod>2027-01-12</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://rocchiwesley809.github.io/articles/bridge-arbitrum-to-base-with-across-bridge.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rocchiwesley809.github.io/articles/across-bridge-supported-chains.html</loc><lastmod>2027-01-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/index.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/archive.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/about.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/articles/cr-ethereum-to-arbitrum-routes.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/articles/cr-base-vs-optimism-l2-to-l2.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/articles/cr-four-chains-stablecoin-routes.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/articles/cr-solana-to-evm-routes.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rocchiwesley809.github.io/articles/cr-direct-aggregator-or-exchange.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
