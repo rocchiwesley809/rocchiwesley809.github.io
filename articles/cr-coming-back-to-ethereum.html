@@ -1,9 +1,145 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Redirecting…</title>
-<link rel="canonical" href="https://cryptoroutehq.github.io/articles/cr-coming-back-to-ethereum.html">
-<meta name="robots" content="noindex, follow">
-<meta http-equiv="refresh" content="0; url=https://cryptoroutehq.github.io/articles/cr-coming-back-to-ethereum.html">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coming Back to Ethereum: Withdrawal vs the Fast Path — CryptoRoute</title>
+<meta name="description" content="Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CryptoRoute">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Coming Back to Ethereum: Withdrawal vs the Fast Path — CryptoRoute">
+<meta property="og:description" content="Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…">
+<meta property="og:url" content="https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Coming Back to Ethereum: Withdrawal vs the Fast Path — CryptoRoute">
+<meta name="twitter:description" content="Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…">
 <meta name="google-site-verification" content="nI6Y41ajfFB4yxgxfSoS1_y-zXlZExpaAFL_ACVQnuE">
-<script>location.replace("https://cryptoroutehq.github.io/articles/cr-coming-back-to-ethereum.html");</script>
-</head><body><p>This page has moved to <a href="https://cryptoroutehq.github.io/articles/cr-coming-back-to-ethereum.html">https://cryptoroutehq.github.io/articles/cr-coming-back-to-ethereum.html</a>.</p></body></html>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='16'%20fill='%235b21b6'/%3E%3Ctext%20x='16'%20y='21'%20font-size='12'%20font-family='Arial'%20font-weight='700'%20text-anchor='middle'%20fill='%23fff'%3ECR%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="CryptoRoute" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-24T16:40:00+00:00">
+<meta property="article:section" content="Routes">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html#article", "headline": "Coming Back to Ethereum: Withdrawal vs the Fast Path", "description": "Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…", "datePublished": "2026-11-24T16:40:00+00:00", "dateModified": "2026-11-24T16:40:00+00:00", "inLanguage": "en", "articleSection": "Routes", "url": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html"}, "author": {"@type": "Organization", "name": "CryptoRoute Research"}, "publisher": {"@type": "Organization", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}, "isPartOf": {"@type": "Blog", "name": "CryptoRoute", "url": "https://rocchiwesley809.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rocchiwesley809.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://rocchiwesley809.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Coming Back to Ethereum: Withdrawal vs the Fast Path", "item": "https://rocchiwesley809.github.io/articles/cr-coming-back-to-ethereum.html"}]}]}</script>
+</head>
+<body class="t-atlas">
+<header class="atlas-head"><div class="wrap atlas-in">
+<div class="atlas-left"><a class="atlas-brand" href="../index.html"><span class="atlas-mark" aria-hidden="true"></span>CryptoRoute</a><span class="atlas-tag">Routes · Chains · How to reach them</span></div>
+<nav class="atlas-nav"><a href="../index.html">Index</a><a href="../archive.html">Archive</a><a href="../about.html">About</a></nav></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">Coming Back to Ethereum: Withdrawal vs the Fast Path</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Routes</span>
+<h1>Coming Back to Ethereum: Withdrawal vs the Fast Path</h1>
+<p class="dek">Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to…</p>
+<div class="meta"><span>By CryptoRoute Research</span><span class="dot">·</span><span>24 Nov 2026</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="post-body"><h1>Coming Back to Ethereum: Withdrawal vs the Fast Path</h1>
+<p>Going out from Ethereum to a rollup is usually the easy half of the trip. Coming back is where the map changes. A canonical withdrawal from Arbitrum, Base, or Optimism to Ethereum can take days, while a third-party bridge can often deliver in minutes. The two options solve different problems.</p>
+<p>This comparison covers the return leg: what each route asks, where the cost sits, and when the slower path is worth it.</p>
+<p>A rollup periodically settles its state to Ethereum. A canonical withdrawal waits for that settlement and its challenge window to pass before funds are released on L1. The delay is part of the rollup's security design. Rollups also vary in maturity, and the <a href="https://l2beat.com/scaling/summary">L2BEAT scaling summary</a> compares their stages and total value secured. A fast bridge does not wait: it pays you from liquidity on Ethereum and settles the slow leg later from its own funds. That swap of waiting time for someone else's capital is the core trade on the return route.</p>
+<h2>Route 1 — Canonical withdrawal</h2>
+<ol>
+<li>Open the canonical bridge for the rollup you are leaving.</li>
+<li>Connect the L2 wallet and choose Ethereum.</li>
+<li>Enter the amount and approve the token if needed.</li>
+<li>Confirm the withdrawal on the rollup and pay L2 gas.</li>
+<li>Wait for the rollup's challenge window to pass.</li>
+<li>Claim the funds on Ethereum, or let the bridge do it automatically where supported, paying L1 gas.</li>
+</ol>
+<p>The cost shape is L2 gas at initiation and L1 gas at claim, with no bridge fee or liquidity spread. Waiting time is days for a standard withdrawal, with the exact delay set by the rollup's mechanism. Some bridges offer automatic claims or faster flows, so check the specific bridge's notes. The broader shifts in rollup design are reviewed in <a href="https://web3chainnews.github.io/articles/wn-rollups-this-year.html">Rollups in Plain Terms — What Changed on L2s This Year</a>.</p>
+<p>Use it for large transfers, thin fast-bridge liquidity, or when you value the rollup's own exit route over speed.</p>
+<h2>Route 2 — The fast path</h2>
+<p>A third-party liquidity bridge such as Stargate or Hop compresses the trip when it supports the pair and your asset.</p>
+<ol>
+<li>Open the bridge and connect the source L2 wallet.</li>
+<li>Choose the rollup as source and Ethereum as destination.</li>
+<li>Enter the amount and read the quote, noting the expected amount received.</li>
+<li>Approve if needed and confirm on the source chain.</li>
+<li>Wait for the relayer to deliver ETH or the token on Ethereum.</li>
+</ol>
+<p>The cost shape is a bridge fee, sometimes folded into the quoted rate, plus gas on both chains. Waiting time is typically seconds to minutes, subject to relayer activity and destination liquidity. It works well for ETH and major stablecoins. For a long-tail token, the quote may be unavailable or the liquidity thin, and large amounts may be capped or split.</p>
+<h2>Route 3 — Exchange withdrawal</h2>
+<p>If the asset is listed on a centralized exchange, the return trip can run through your account.</p>
+<ol>
+<li>Send the L2 asset to the exchange on the correct network.</li>
+<li>Sell or convert it if needed.</li>
+<li>Withdraw ETH or the token on Ethereum, selecting the right network.</li>
+<li>Wait for exchange processing and Ethereum confirmation.</li>
+</ol>
+<p>The cost shape is network fees and a withdrawal fee, plus a spread if you convert. Waiting time depends on exchange processing, which can be quick or stretch during congestion or reviews. It also converts the asset for you if you want ETH. The cost is an extra custodial step.</p>
+<h2>Comparing the return routes</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Canonical withdrawal</th>
+<th>Fast bridge</th>
+<th>Exchange withdrawal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps</td>
+<td>5–6</td>
+<td>4–5</td>
+<td>3–4</td>
+</tr>
+<tr>
+<td>Cost shape</td>
+<td>L2 gas plus L1 claim gas</td>
+<td>Bridge fee plus gas on both chains</td>
+<td>Network and withdrawal fees, possible spread</td>
+</tr>
+<tr>
+<td>Waiting time</td>
+<td>Days</td>
+<td>Seconds to minutes</td>
+<td>Exchange processing plus Ethereum confirmation</td>
+</tr>
+<tr>
+<td>Custody</td>
+<td>Self-custody throughout</td>
+<td>Self-custody, bridge contract in path</td>
+<td>Exchange holds funds mid-route</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Large or long-tail transfers with time to wait</td>
+<td>Supported assets when speed matters</td>
+<td>Assets already on an exchange, or a needed conversion</td>
+</tr>
+</tbody>
+</table>
+<h2>What the fast path actually buys</h2>
+<p>The fast bridge sells time. That does not make it cheap or expensive in the abstract; it depends on the amount and what the waiting days are worth. On a $300 transfer that will sit in a wallet for a month, a bridge fee may be hard to justify. On a $3,000 transfer with a time-sensitive on-chain payment, paying to skip days can be the sensible choice.</p>
+<p>Compare the expected amount received, then add destination gas and any swap, and set that against the canonical route's L1 claim cost.</p>
+<h2>A checklist before leaving the rollup</h2>
+<p>Check the destination address on Ethereum, the token contract, the minimum and maximum amount, and whether the route returns native ETH or a bridged token. For a canonical withdrawal, know who pays L1 gas at claim and whether the claim is automatic. For an exchange, confirm that both the source and destination networks are supported and that any memo or tag is included.</p>
+<p>If the amount is large or the route is new to you, send a small test first. A return trip is easier to plan when nothing is a surprise. This is route planning, not financial advice.</p></div>
+<aside class="author-box"><strong>CryptoRoute Research</strong><span>CryptoRoute maps the routes: which chains a bridge supports, how to move funds between specific L2s and what to check on the destination side.</span></aside>
+<section class="related"><h2>Routes worth reading next</h2><div class="rel-grid"><a class="rel-card" href="https://rocchiwesley809.github.io/articles/cr-four-chains-stablecoin-routes.html"><span class="rel-src">CryptoRoute</span><strong>Four Chains That Cover Most Stablecoin Routes</strong><span class="rel-meta">Chains · 3 Dec 2026</span></a>
+<a class="rel-card" href="https://rocchiwesley809.github.io/articles/cr-base-vs-optimism-l2-to-l2.html"><span class="rel-src">CryptoRoute</span><strong>Base vs Optimism: Which L2-to-L2 Transfer Makes Sense?</strong><span class="rel-meta">Comparisons · 15 Nov 2026</span></a>
+<a class="rel-card" href="https://bridgepulse.pages.dev/articles/bp-wallet-before-you-bridge.html"><span class="rel-src">Bridge Pulse</span><strong>What You Need in Your Wallet Before You Bridge</strong><span class="rel-meta">Wallets · 25 Nov 2026</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>CryptoRoute</strong><p>CryptoRoute maps the routes: which chains a bridge supports, how to move funds between specific L2s and what to check on the destination side.</p></div>
+<div><h4>Connected desks</h4><ul class="f-net"><li><a href="https://bridgebriefing.github.io/index.html">Bridge Briefing</a><span class="f-focus">Security &amp; Comparisons</span></li>
+<li><a href="https://web3chainnews.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://onchainwire.github.io/index.html">Onchain Wire</a><span class="f-focus">Troubleshooting</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 CryptoRoute · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
